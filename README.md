@@ -1,6 +1,6 @@
 # 走你，项目！ / GoGo Project
 
-一个面向非技术用户的 **CC Switch Skill**。  
+一个面向非技术用户的 **可移植 Agent Skill / 规则包**，兼容 CC Switch，也提供 Codex、Claude Code、Kiro、Windsurf、Cursor、Trae 的适配文件。  
 用户只需要用一句大白话描述想做什么项目，它就会把模糊想法整理成 **可开发的项目方案**。
 
 例如：
@@ -308,6 +308,22 @@ gogo-project/
 ```
 
 ---
+
+## 多工具兼容
+
+这个仓库现在同时包含几种落地方式：
+
+- **标准 Agent Skill**：根目录 `SKILL.md`
+- **Codex**：`.agents/skills/gogo-project/`
+- **Claude Code**：`.claude/skills/gogo-project/`，并提供根目录 `CLAUDE.md`
+- **Kiro**：`.kiro/skills/gogo-project/`，并额外提供 `.kiro/steering/gogo-project.md`
+- **Windsurf**：`.windsurf/skills/gogo-project/`
+- **Cursor**：`.cursor/rules/gogo-project.mdc`，并提供根目录 `AGENTS.md`
+- **Trae**：`.trae/project_rules.md` 与 `.trae/rules/project_rules.md`
+
+如果你要把它放进某个现有项目，直接把对应目录复制进去即可；如果你要把它作为独立 skill 仓库分发，优先使用根目录的 `SKILL.md`。
+
+下方的仓库结构示意主要展示核心 Skill 文件；兼容目录会一并生成在仓库里。
 
 ## 默认技术建议
 

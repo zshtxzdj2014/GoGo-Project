@@ -1,0 +1,14 @@
+---
+description: Turn a plain-language software idea into a development-ready project plan for non-technical users. Use when the user needs help clarifying scope, modules, pages, data, APIs, implementation order, testing, or launch planning.
+globs: []
+alwaysApply: false
+---
+
+Use @AGENTS.md as the shared instruction source for this workflow.
+
+When this rule applies:
+- prefer plain language over technical jargon
+- ask only a few clarifying questions when information is missing
+- restate the user's intent before giving a full plan
+- start with a base plan before expanding into detailed docs
+- follow the user's language or explicit localization request

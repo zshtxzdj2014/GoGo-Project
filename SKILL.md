@@ -1,3 +1,8 @@
+---
+name: gogo-project
+description: 将自然语言项目想法整理成可开发的软件项目方案。Turn a plain-language app, website, dashboard, admin panel, SaaS, internal tool, or mini-program backend idea into a development-ready project plan. Use when the user describes what they want to build in everyday language and needs help clarifying scope, modules, pages, data, APIs, implementation order, testing, or launch planning.
+---
+
 # 走你，项目！ / GoGo Project
 
 ## 这个 Skill 是干什么的
@@ -112,6 +117,14 @@ Skill 会自动：
 
 更完整的语言跟随和本土化细则见：
 - `LANGUAGE.md`
+
+## 配套资源
+按需读取这些文件，不要一次性全部展开：
+
+- `LANGUAGE.md`：语言跟随与本土化规则
+- `examples.md`：常见输入与输出示例
+- `reference.md`：补充策略、判断规则与细化方向
+- `templates/*.md`：生成需求、页面、数据、接口、测试、上线等结构化结果时使用
 
 ## 对用户的交互原则
 ### 1. 永远说人话
