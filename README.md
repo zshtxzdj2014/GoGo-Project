@@ -1,6 +1,6 @@
 # 走你，项目！ / GoGo Project
 
-一个面向非技术用户的 **可移植 Agent Skill / 规则包**，兼容 CC Switch，也提供 Codex、Claude Code、Kiro、Windsurf、Cursor、Trae 的适配文件。  
+一个面向非技术用户的 **可移植 Agent Skill / 规则包**，兼容 CC Switch，也提供 Codex、Claude Code、Gemini CLI、Kiro、Windsurf、Cursor、OpenCode、Trae 的适配文件。  
 用户只需要用一句大白话描述想做什么项目，它就会把模糊想法整理成 **可开发的项目方案**。
 
 例如：
@@ -316,14 +316,185 @@ gogo-project/
 - **标准 Agent Skill**：根目录 `SKILL.md`
 - **Codex**：`.agents/skills/gogo-project/`
 - **Claude Code**：`.claude/skills/gogo-project/`，并提供根目录 `CLAUDE.md`
+- **Gemini CLI**：`.gemini/skills/gogo-project/`，并提供根目录 `GEMINI.md`
 - **Kiro**：`.kiro/skills/gogo-project/`，并额外提供 `.kiro/steering/gogo-project.md`
 - **Windsurf**：`.windsurf/skills/gogo-project/`
 - **Cursor**：`.cursor/rules/gogo-project.mdc`，并提供根目录 `AGENTS.md`
+- **OpenCode**：`.opencode/skills/gogo-project/`
 - **Trae**：`.trae/project_rules.md` 与 `.trae/rules/project_rules.md`
 
 如果你要把它放进某个现有项目，直接把对应目录复制进去即可；如果你要把它作为独立 skill 仓库分发，优先使用根目录的 `SKILL.md`。
 
 下方的仓库结构示意主要展示核心 Skill 文件；兼容目录会一并生成在仓库里。
+
+## 按工具安装
+
+最简单的理解方式是：
+
+- 你用哪个 AI 编程工具，就把这个仓库里对应的目录复制到你自己的项目根目录。
+- 如果目标项目里已经有同名目录，就合并进去，不用整仓全搬。
+- 这份仓库已经把各工具需要的目录准备好了，你不用自己重新拼。
+
+### 1. CC Switch
+适合想直接把整个 Skill 导入到 CC Switch 的情况。
+
+做法：
+- 把整个仓库或解压后的 `gogo-project/` 文件夹导入到 CC Switch Skills 管理器。
+- 让 CC Switch 读取根目录里的 `SKILL.md`、`LANGUAGE.md`、`examples.md`、`reference.md`、`agents/openai.yaml` 和 `templates/`。
+
+### 2. Codex
+适合想在项目里直接使用 Codex Skills 的情况。
+
+做法：
+- 把这个仓库里的 `.agents/skills/gogo-project/` 复制到你自己项目的 `.agents/skills/` 下面。
+- 如果你也想带上共享项目说明，再把根目录的 `AGENTS.md` 一起复制过去。
+
+示例：
+
+```text
+your-project/
+├─.agents/
+│  └─skills/
+│      └─gogo-project/
+└─AGENTS.md
+```
+
+### 3. Claude Code
+适合想在 Claude Code 里用 Skills 和项目级记忆的情况。
+
+做法：
+- 把 `.claude/skills/gogo-project/` 复制到你项目的 `.claude/skills/`。
+- 再把根目录的 `CLAUDE.md` 复制到项目根目录，这样 Claude Code 更容易读到共享说明。
+
+示例：
+
+```text
+your-project/
+├─.claude/
+│  └─skills/
+│      └─gogo-project/
+└─CLAUDE.md
+```
+
+### 4. Gemini CLI
+适合想在 Gemini CLI 里同时用按需 Skill 和项目上下文的情况。
+
+做法：
+- 把 `.gemini/skills/gogo-project/` 复制到你项目的 `.gemini/skills/`。
+- 如果你想让 Gemini CLI 在这个项目里默认就知道这套规则，再把根目录的 `GEMINI.md` 一起复制到项目根目录。
+- 简单理解：
+  - `SKILL.md` 适合按需触发
+  - `GEMINI.md` 适合默认常驻上下文
+
+示例：
+
+```text
+your-project/
+├─.gemini/
+│  └─skills/
+│      └─gogo-project/
+└─GEMINI.md
+```
+
+### 5. Cursor
+适合想用 Cursor Rules 的情况。
+
+做法：
+- 把 `.cursor/rules/gogo-project.mdc` 复制到你项目的 `.cursor/rules/`。
+- 如果你也希望项目里保留一份通用说明，可以再把 `AGENTS.md` 一起复制过去。
+
+示例：
+
+```text
+your-project/
+├─.cursor/
+│  └─rules/
+│      └─gogo-project.mdc
+└─AGENTS.md
+```
+
+### 6. Kiro
+适合想同时用 Kiro Skills 和 Steering 的情况。
+
+做法：
+- 把 `.kiro/skills/gogo-project/` 复制到你项目的 `.kiro/skills/`。
+- 建议再把 `.kiro/steering/gogo-project.md` 一起复制到你项目的 `.kiro/steering/`。
+
+示例：
+
+```text
+your-project/
+└─.kiro/
+   ├─skills/
+   │  └─gogo-project/
+   └─steering/
+  └─gogo-project.md
+```
+
+### 7. Windsurf
+适合想把它作为 Windsurf Skill 使用的情况。
+
+做法：
+- 把 `.windsurf/skills/gogo-project/` 复制到你项目的 `.windsurf/skills/`。
+- 如果你项目里也想保留一份共享说明，可以再复制 `AGENTS.md`。
+
+示例：
+
+```text
+your-project/
+├─.windsurf/
+│  └─skills/
+│      └─gogo-project/
+└─AGENTS.md
+```
+
+### 8. OpenCode
+适合想把它作为 OpenCode 原生 Skill 使用的情况。
+
+做法：
+- 把 `.opencode/skills/gogo-project/` 复制到你项目的 `.opencode/skills/`。
+- OpenCode 官方文档也说明它兼容读取 `.agents/skills/` 和 `.claude/skills/`，所以如果你已经装过 Codex 或 Claude Code 版本，很多情况下也能继续复用。
+- 但如果你就是专门给 OpenCode 装，最直接的做法还是用 `.opencode/skills/` 这条路径。
+
+示例：
+
+```text
+your-project/
+└─.opencode/
+   └─skills/
+      └─gogo-project/
+```
+
+### 9. Trae
+适合想给 Trae 配项目规则的情况。
+
+做法：
+- 优先把 `.trae/project_rules.md` 复制到你项目的 `.trae/` 目录。
+- 如果你当前用的 Trae 版本更偏向 `.trae/rules/project_rules.md` 这条路径，就复制仓库里已经提供好的 `.trae/rules/project_rules.md`。
+- 如果你不确定自己的版本用哪种路径，最省事的办法是两个都放。
+
+示例：
+
+```text
+your-project/
+└─.trae/
+   ├─project_rules.md
+   └─rules/
+      └─project_rules.md
+```
+
+### 不想折腾时怎么选
+可以直接按下面这个表来记：
+
+- `CC Switch`：导入整个仓库
+- `Codex`：复制 `.agents/skills/gogo-project/`
+- `Claude Code`：复制 `.claude/skills/gogo-project/` 和 `CLAUDE.md`
+- `Gemini CLI`：复制 `.gemini/skills/gogo-project/`，想常驻上下文就再加 `GEMINI.md`
+- `Cursor`：复制 `.cursor/rules/gogo-project.mdc`
+- `Kiro`：复制 `.kiro/skills/gogo-project/` 和 `.kiro/steering/gogo-project.md`
+- `Windsurf`：复制 `.windsurf/skills/gogo-project/`
+- `OpenCode`：复制 `.opencode/skills/gogo-project/`
+- `Trae`：复制 `.trae/project_rules.md`，不放心就连 `.trae/rules/project_rules.md` 一起放
 
 ## 默认技术建议
 
