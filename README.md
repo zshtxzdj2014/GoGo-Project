@@ -329,27 +329,51 @@ gogo-project/
 
 ## 按工具安装
 
-最简单的理解方式是：
+这份仓库现在可以按两种思路安装：
 
-- 你用哪个 AI 编程工具，就把这个仓库里对应的目录复制到你自己的项目根目录。
-- 如果目标项目里已经有同名目录，就合并进去，不用整仓全搬。
-- 这份仓库已经把各工具需要的目录准备好了，你不用自己重新拼。
+- **全局版**：装一次，多个项目都能复用，更适合你自己长期用
+- **项目版**：放进某一个项目里，方便跟仓库一起提交、一起分享给团队
+
+大多数工具都同时支持这两种方式，但具体路径不完全一样。
+有些工具走 `~/.xxx/skills/` 这种目录，有些工具走软件自己的全局设置。
+下面按工具分别写最稳妥的放法。
 
 ### 1. CC Switch
 适合想直接把整个 Skill 导入到 CC Switch 的情况。
+
+这类用法更接近“整包导入”，不是典型的“全局版 / 项目版”二选一。
 
 做法：
 - 把整个仓库或解压后的 `gogo-project/` 文件夹导入到 CC Switch Skills 管理器。
 - 让 CC Switch 读取根目录里的 `SKILL.md`、`LANGUAGE.md`、`examples.md`、`reference.md`、`agents/openai.yaml` 和 `templates/`。
 
 ### 2. Codex
-适合想在项目里直接使用 Codex Skills 的情况。
+适合想在 Codex 里用 Skills 的情况。
 
-做法：
-- 把这个仓库里的 `.agents/skills/gogo-project/` 复制到你自己项目的 `.agents/skills/` 下面。
+全局版：
+- 把这份仓库作为一个完整 skill 放到 `~/.codex/skills/gogo-project/`。
+- 放好后，`gogo-project/` 这个目录里面应该直接能看到 `SKILL.md`、`LANGUAGE.md`、`examples.md`、`reference.md`、`agents/` 和 `templates/`。
+- 这种装法适合你想让 Codex 在多个项目里都能直接发现这套 skill。
+
+项目版：
+- 把这个仓库里的 `.agents/skills/gogo-project/` 复制到你项目的 `.agents/skills/` 下面。
 - 如果你也想带上共享项目说明，再把根目录的 `AGENTS.md` 一起复制过去。
 
-示例：
+全局版示例：
+
+```text
+~/.codex/
+└─skills/
+   └─gogo-project/
+      ├─SKILL.md
+      ├─LANGUAGE.md
+      ├─examples.md
+      ├─reference.md
+      ├─agents/
+      └─templates/
+```
+
+项目版示例：
 
 ```text
 your-project/
@@ -360,13 +384,26 @@ your-project/
 ```
 
 ### 3. Claude Code
-适合想在 Claude Code 里用 Skills 和项目级记忆的情况。
+适合想在 Claude Code 里用 Skills 和记忆文件的情况。
 
-做法：
+全局版：
+- 把 `.claude/skills/gogo-project/` 复制到 `~/.claude/skills/`。
+- 如果你还想加全局常驻说明，可以自己维护 `~/.claude/CLAUDE.md`。
+- 仓库根目录这份 `CLAUDE.md` 更适合放在具体项目里，不建议原样直接当全局文件用。
+
+项目版：
 - 把 `.claude/skills/gogo-project/` 复制到你项目的 `.claude/skills/`。
 - 再把根目录的 `CLAUDE.md` 复制到项目根目录，这样 Claude Code 更容易读到共享说明。
 
-示例：
+全局版示例：
+
+```text
+~/.claude/
+└─skills/
+   └─gogo-project/
+```
+
+项目版示例：
 
 ```text
 your-project/
@@ -377,16 +414,30 @@ your-project/
 ```
 
 ### 4. Gemini CLI
-适合想在 Gemini CLI 里同时用按需 Skill 和项目上下文的情况。
+适合想在 Gemini CLI 里同时用按需 Skill 和上下文文件的情况。
 
-做法：
+全局版：
+- 把 `.gemini/skills/gogo-project/` 复制到 `~/.gemini/skills/`。
+- Gemini CLI 也兼容 `~/.agents/skills/gogo-project/` 这条别名路径，所以你想走通用 Agent Skills 目录也可以。
+- 如果你还想加全局常驻上下文，可以自己维护 `~/.gemini/GEMINI.md`。
+
+项目版：
 - 把 `.gemini/skills/gogo-project/` 复制到你项目的 `.gemini/skills/`。
 - 如果你想让 Gemini CLI 在这个项目里默认就知道这套规则，再把根目录的 `GEMINI.md` 一起复制到项目根目录。
 - 简单理解：
   - `SKILL.md` 适合按需触发
   - `GEMINI.md` 适合默认常驻上下文
 
-示例：
+全局版示例：
+
+```text
+~/.gemini/
+├─skills/
+│  └─gogo-project/
+└─GEMINI.md
+```
+
+项目版示例：
 
 ```text
 your-project/
@@ -399,11 +450,19 @@ your-project/
 ### 5. Cursor
 适合想用 Cursor Rules 的情况。
 
-做法：
+全局版：
+- Cursor 的全局规则不是放在某个 `skills/` 文件夹里，而是在软件里通过 `Cursor Settings > Rules` 配置 **User Rules**。
+- 如果你想全局复用这套思路，更适合把核心说明整理后贴进 User Rules。
+- 需要注意：Cursor 的 User Rules 是纯文本，不是 `.mdc` 文件。
+
+项目版：
 - 把 `.cursor/rules/gogo-project.mdc` 复制到你项目的 `.cursor/rules/`。
 - 如果你也希望项目里保留一份通用说明，可以再把 `AGENTS.md` 一起复制过去。
 
-示例：
+全局版入口：
+- `Cursor Settings > Rules` 里的 `User Rules`
+
+项目版示例：
 
 ```text
 your-project/
@@ -416,11 +475,25 @@ your-project/
 ### 6. Kiro
 适合想同时用 Kiro Skills 和 Steering 的情况。
 
-做法：
+全局版：
+- 把 `.kiro/skills/gogo-project/` 复制到 `~/.kiro/skills/`。
+- 再把 `.kiro/steering/gogo-project.md` 复制到 `~/.kiro/steering/`。
+
+项目版：
 - 把 `.kiro/skills/gogo-project/` 复制到你项目的 `.kiro/skills/`。
 - 建议再把 `.kiro/steering/gogo-project.md` 一起复制到你项目的 `.kiro/steering/`。
 
-示例：
+全局版示例：
+
+```text
+~/.kiro/
+├─skills/
+│  └─gogo-project/
+└─steering/
+   └─gogo-project.md
+```
+
+项目版示例：
 
 ```text
 your-project/
@@ -428,17 +501,30 @@ your-project/
    ├─skills/
    │  └─gogo-project/
    └─steering/
-  └─gogo-project.md
+      └─gogo-project.md
 ```
 
 ### 7. Windsurf
 适合想把它作为 Windsurf Skill 使用的情况。
 
-做法：
+全局版：
+- 把 `.windsurf/skills/gogo-project/` 复制到 `~/.codeium/windsurf/skills/`。
+- 这种装法适合你自己在多个 workspace 里复用。
+
+项目版：
 - 把 `.windsurf/skills/gogo-project/` 复制到你项目的 `.windsurf/skills/`。
 - 如果你项目里也想保留一份共享说明，可以再复制 `AGENTS.md`。
 
-示例：
+全局版示例：
+
+```text
+~/.codeium/
+└─windsurf/
+   └─skills/
+      └─gogo-project/
+```
+
+项目版示例：
 
 ```text
 your-project/
@@ -451,12 +537,25 @@ your-project/
 ### 8. OpenCode
 适合想把它作为 OpenCode 原生 Skill 使用的情况。
 
-做法：
+全局版：
+- 把 `.opencode/skills/gogo-project/` 复制到 `~/.config/opencode/skills/`。
+- OpenCode 也兼容读取 `~/.agents/skills/` 和 `~/.claude/skills/`，所以如果你已经装过通用 Agent Skills 目录，也可以继续复用。
+
+项目版：
 - 把 `.opencode/skills/gogo-project/` 复制到你项目的 `.opencode/skills/`。
 - OpenCode 官方文档也说明它兼容读取 `.agents/skills/` 和 `.claude/skills/`，所以如果你已经装过 Codex 或 Claude Code 版本，很多情况下也能继续复用。
 - 但如果你就是专门给 OpenCode 装，最直接的做法还是用 `.opencode/skills/` 这条路径。
 
-示例：
+全局版示例：
+
+```text
+~/.config/
+└─opencode/
+   └─skills/
+      └─gogo-project/
+```
+
+项目版示例：
 
 ```text
 your-project/
@@ -468,12 +567,15 @@ your-project/
 ### 9. Trae
 适合想给 Trae 配项目规则的情况。
 
-做法：
+目前更稳妥的写法，是按**项目版**来装。
+这次整理时没有找到一个足够明确、足够稳定的官方全局 skills / rules 目录，所以下面先按项目级路径说明，避免误导。
+
+项目版：
 - 优先把 `.trae/project_rules.md` 复制到你项目的 `.trae/` 目录。
 - 如果你当前用的 Trae 版本更偏向 `.trae/rules/project_rules.md` 这条路径，就复制仓库里已经提供好的 `.trae/rules/project_rules.md`。
 - 如果你不确定自己的版本用哪种路径，最省事的办法是两个都放。
 
-示例：
+项目版示例：
 
 ```text
 your-project/
@@ -484,17 +586,12 @@ your-project/
 ```
 
 ### 不想折腾时怎么选
-可以直接按下面这个表来记：
+可以直接按下面这个思路记：
 
-- `CC Switch`：导入整个仓库
-- `Codex`：复制 `.agents/skills/gogo-project/`
-- `Claude Code`：复制 `.claude/skills/gogo-project/` 和 `CLAUDE.md`
-- `Gemini CLI`：复制 `.gemini/skills/gogo-project/`，想常驻上下文就再加 `GEMINI.md`
-- `Cursor`：复制 `.cursor/rules/gogo-project.mdc`
-- `Kiro`：复制 `.kiro/skills/gogo-project/` 和 `.kiro/steering/gogo-project.md`
-- `Windsurf`：复制 `.windsurf/skills/gogo-project/`
-- `OpenCode`：复制 `.opencode/skills/gogo-project/`
-- `Trae`：复制 `.trae/project_rules.md`，不放心就连 `.trae/rules/project_rules.md` 一起放
+- 想自己装一次，多个项目都能用：优先看 `Codex`、`Claude Code`、`Gemini CLI`、`Kiro`、`Windsurf`、`OpenCode` 的**全局版**
+- 想跟着某个项目一起交给别人：优先看各工具的**项目版**
+- `Cursor`：全局版走软件里的 `User Rules`，项目版走 `.cursor/rules/`
+- `Trae`：目前优先用项目版
 
 ## 默认技术建议
 

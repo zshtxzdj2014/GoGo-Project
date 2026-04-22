@@ -236,29 +236,51 @@ The repository tree shown below focuses on the core skill files; the compatibili
 
 ## Install by Tool
 
-The easiest way to think about this repository is:
+The easiest way to understand this repository is to split installation into two modes:
 
-- pick the AI coding tool you use
-- copy the matching folder from this repository into the root of your own project
-- if your project already has the same folder, merge it instead of replacing everything
+- **Global install**: install once and reuse across many projects
+- **Project install**: place it inside one specific project so it travels with that repo
 
-This repository already includes the ready-to-copy folders, so you do not need to build the structure yourself.
+Most tools support both ideas, but the exact path is not always the same.
+Some tools use a `~/.xxx/skills/` directory, while others use app-level global settings.
+The sections below show the most reliable setup for each tool.
 
 ### 1. CC Switch
 Best if you want to import the whole skill directly into CC Switch.
+
+This is closer to a full-package import than a typical global-vs-project choice.
 
 What to do:
 - import the whole repository, or the extracted `gogo-project/` folder, into the CC Switch Skills manager
 - let CC Switch read the root `SKILL.md`, `LANGUAGE.md`, `examples.md`, `reference.md`, `agents/openai.yaml`, and `templates/`
 
 ### 2. Codex
-Best if you want to use it as a Codex skill inside a project.
+Best if you want to use it as a Codex skill.
 
-What to do:
+Global install:
+- place this repository as a complete skill at `~/.codex/skills/gogo-project/`
+- inside that `gogo-project/` directory, Codex should be able to see `SKILL.md`, `LANGUAGE.md`, `examples.md`, `reference.md`, `agents/`, and `templates/` directly
+- this is the best fit if you want Codex to discover the skill across many projects
+
+Project install:
 - copy `.agents/skills/gogo-project/` into your project's `.agents/skills/`
 - if you also want shared project-level instructions, copy `AGENTS.md` into the project root
 
-Example:
+Global example:
+
+```text
+~/.codex/
+└─skills/
+   └─gogo-project/
+      ├─SKILL.md
+      ├─LANGUAGE.md
+      ├─examples.md
+      ├─reference.md
+      ├─agents/
+      └─templates/
+```
+
+Project example:
 
 ```text
 your-project/
@@ -269,13 +291,26 @@ your-project/
 ```
 
 ### 3. Claude Code
-Best if you want to use both Claude Code skills and project memory.
+Best if you want to use Claude Code skills and memory files together.
 
-What to do:
+Global install:
+- copy `.claude/skills/gogo-project/` into `~/.claude/skills/`
+- if you also want always-on global memory, maintain your own `~/.claude/CLAUDE.md`
+- the repository-root `CLAUDE.md` in this package is better suited to project use, so it is not ideal as a drop-in global file
+
+Project install:
 - copy `.claude/skills/gogo-project/` into your project's `.claude/skills/`
 - also copy `CLAUDE.md` into the project root so Claude Code can pick up the shared project instructions more easily
 
-Example:
+Global example:
+
+```text
+~/.claude/
+└─skills/
+   └─gogo-project/
+```
+
+Project example:
 
 ```text
 your-project/
@@ -286,16 +321,30 @@ your-project/
 ```
 
 ### 4. Gemini CLI
-Best if you want both an on-demand skill and always-on project context in Gemini CLI.
+Best if you want both an on-demand skill and optional context files in Gemini CLI.
 
-What to do:
+Global install:
+- copy `.gemini/skills/gogo-project/` into `~/.gemini/skills/`
+- Gemini CLI also supports the alias path `~/.agents/skills/gogo-project/`, so you can use the shared Agent Skills layout if you prefer
+- if you want always-on global context, maintain your own `~/.gemini/GEMINI.md`
+
+Project install:
 - copy `.gemini/skills/gogo-project/` into your project's `.gemini/skills/`
 - if you want Gemini CLI to carry this guidance by default inside the project, also copy `GEMINI.md` into the project root
 - simple rule of thumb:
   - `SKILL.md` is for on-demand activation
   - `GEMINI.md` is for always-on context
 
-Example:
+Global example:
+
+```text
+~/.gemini/
+├─skills/
+│  └─gogo-project/
+└─GEMINI.md
+```
+
+Project example:
 
 ```text
 your-project/
@@ -308,11 +357,19 @@ your-project/
 ### 5. Cursor
 Best if you want to use it through Cursor Rules.
 
-What to do:
+Global install:
+- Cursor's global guidance does not live in a `skills/` folder
+- instead, use `Cursor Settings > Rules` and add the shared guidance as **User Rules**
+- note that User Rules are plain text, not `.mdc` files
+
+Project install:
 - copy `.cursor/rules/gogo-project.mdc` into your project's `.cursor/rules/`
 - if you want to keep one shared instruction file for the repo, also copy `AGENTS.md`
 
-Example:
+Global entry point:
+- `Cursor Settings > Rules` -> `User Rules`
+
+Project example:
 
 ```text
 your-project/
@@ -325,11 +382,25 @@ your-project/
 ### 6. Kiro
 Best if you want both a Kiro skill and a steering file.
 
-What to do:
+Global install:
+- copy `.kiro/skills/gogo-project/` into `~/.kiro/skills/`
+- also copy `.kiro/steering/gogo-project.md` into `~/.kiro/steering/`
+
+Project install:
 - copy `.kiro/skills/gogo-project/` into your project's `.kiro/skills/`
 - also copy `.kiro/steering/gogo-project.md` into your project's `.kiro/steering/`
 
-Example:
+Global example:
+
+```text
+~/.kiro/
+├─skills/
+│  └─gogo-project/
+└─steering/
+   └─gogo-project.md
+```
+
+Project example:
 
 ```text
 your-project/
@@ -343,11 +414,24 @@ your-project/
 ### 7. Windsurf
 Best if you want to use it as a Windsurf skill.
 
-What to do:
+Global install:
+- copy `.windsurf/skills/gogo-project/` into `~/.codeium/windsurf/skills/`
+- this is the best fit if you want to reuse the skill across multiple workspaces
+
+Project install:
 - copy `.windsurf/skills/gogo-project/` into your project's `.windsurf/skills/`
 - if you also want a shared project-level instruction file, copy `AGENTS.md`
 
-Example:
+Global example:
+
+```text
+~/.codeium/
+└─windsurf/
+   └─skills/
+      └─gogo-project/
+```
+
+Project example:
 
 ```text
 your-project/
@@ -360,12 +444,25 @@ your-project/
 ### 8. OpenCode
 Best if you want to use it as a native OpenCode skill.
 
-What to do:
+Global install:
+- copy `.opencode/skills/gogo-project/` into `~/.config/opencode/skills/`
+- OpenCode also supports `~/.agents/skills/` and `~/.claude/skills/`, so a shared global Agent Skills layout can often be reused
+
+Project install:
 - copy `.opencode/skills/gogo-project/` into your project's `.opencode/skills/`
 - the official OpenCode docs also say it can discover `.agents/skills/` and `.claude/skills/`, so existing Codex or Claude-style installs can often be reused
 - but if you are installing it specifically for OpenCode, `.opencode/skills/` is the clearest native path
 
-Example:
+Global example:
+
+```text
+~/.config/
+└─opencode/
+   └─skills/
+      └─gogo-project/
+```
+
+Project example:
 
 ```text
 your-project/
@@ -377,12 +474,15 @@ your-project/
 ### 9. Trae
 Best if you want to use it as project rules in Trae.
 
-What to do:
+For now, the safest documented setup is the **project install**.
+During this compatibility pass, I did not find a global skills/rules path solid enough to recommend as a standard install target, so the instructions below stay project-scoped on purpose.
+
+Project install:
 - start by copying `.trae/project_rules.md` into your project's `.trae/`
 - if your Trae version prefers `.trae/rules/project_rules.md`, use the bundled file at that path instead
 - if you are not sure which path your version uses, the simplest option is to copy both
 
-Example:
+Project example:
 
 ```text
 your-project/
@@ -395,15 +495,10 @@ your-project/
 ### Quick choice
 If you just want the short version:
 
-- `CC Switch`: import the whole repository
-- `Codex`: copy `.agents/skills/gogo-project/`
-- `Claude Code`: copy `.claude/skills/gogo-project/` and `CLAUDE.md`
-- `Gemini CLI`: copy `.gemini/skills/gogo-project/`, and add `GEMINI.md` if you want always-on context
-- `Cursor`: copy `.cursor/rules/gogo-project.mdc`
-- `Kiro`: copy `.kiro/skills/gogo-project/` and `.kiro/steering/gogo-project.md`
-- `Windsurf`: copy `.windsurf/skills/gogo-project/`
-- `OpenCode`: copy `.opencode/skills/gogo-project/`
-- `Trae`: copy `.trae/project_rules.md`, or both Trae rule paths if you want to be safe
+- want one install for many projects: look at the **global install** for `Codex`, `Claude Code`, `Gemini CLI`, `Kiro`, `Windsurf`, and `OpenCode`
+- want something that ships with a repo: use the **project install** for each tool
+- `Cursor`: global goes through `User Rules`, project goes through `.cursor/rules/`
+- `Trae`: prefer the project install for now
 
 ## Default Technical Assumptions
 
