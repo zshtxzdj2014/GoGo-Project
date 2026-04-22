@@ -1,6 +1,6 @@
 # GoGo Project / 走你，项目！
 
-A **CC Switch Skill** for non-technical users.  
+A **portable Agent Skill / rules package** for non-technical users, compatible with CC Switch and bundled with adapters for Codex, Claude Code, Kiro, Windsurf, Cursor, and Trae.  
 Users can describe a project idea in plain language, and the skill turns it into a **practical, development-ready project plan**.
 
 Example:
@@ -215,6 +215,22 @@ gogo-project/
 ```
 
 ---
+
+## Multi-Tool Compatibility
+
+This repository now ships multiple integration layers:
+
+- **Portable Agent Skill**: root `SKILL.md`
+- **Codex**: `.agents/skills/gogo-project/`
+- **Claude Code**: `.claude/skills/gogo-project/`, plus root `CLAUDE.md`
+- **Kiro**: `.kiro/skills/gogo-project/`, plus `.kiro/steering/gogo-project.md`
+- **Windsurf**: `.windsurf/skills/gogo-project/`
+- **Cursor**: `.cursor/rules/gogo-project.mdc`, plus root `AGENTS.md`
+- **Trae**: `.trae/project_rules.md` and `.trae/rules/project_rules.md`
+
+If you want to drop this into an existing workspace, copy the matching directory. If you want to distribute it as a standalone skill, use the root `SKILL.md` as the canonical source.
+
+The repository tree shown below focuses on the core skill files; the compatibility directories are generated alongside them.
 
 ## Default Technical Assumptions
 
